@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Packs one nupkg per Umbraco line into <outdir> (default ./artifacts), each with the client bundle.
 # LINES (space separated) picks the lines; the default is every line in eng/lines.txt.
-# PACK_VERSION, when set, is the whole package version (a 19 tag, for example 19.0.0-rc.1) and must start with the line;
+# PACK_VERSION, when set, is the whole package version (a 19 tag, for example 19.0.0) and must start with the line;
 # otherwise the version comes from Directory.Build.props. Line 19 needs the .NET 11 SDK first on PATH.
 # The client version files stay 0.0.0 in git; this stamps the line's package version into wwwroot/umbraco-package.json
 # for the build and pack, then restores it, so the committed tree never changes.

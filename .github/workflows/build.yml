@@ -28,10 +28,8 @@ jobs:
     env:
       # MSBuild reads these from the environment; empty values fall back to the floor in Directory.Build.props.
       UmbracoMajor: ${{ matrix.line }}
-      # 19 has only release candidates: '19.*' finds no version (NU1102), '19.*-*' takes the newest prerelease.
-      # Back to '19.*' once 19.0.0 ships.
-      UmbracoTestVersion: ${{ matrix.leg == 'latest' && (matrix.line == '19' && '19.*-*' || format('{0}.*', matrix.line)) || '' }}
-      UmbracoDemoVersion: ${{ matrix.leg == 'latest' && (matrix.line == '19' && '19.*-*' || format('{0}.*', matrix.line)) || '' }}
+      UmbracoTestVersion: ${{ matrix.leg == 'latest' && format('{0}.*', matrix.line) || '' }}
+      UmbracoDemoVersion: ${{ matrix.leg == 'latest' && format('{0}.*', matrix.line) || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -99,7 +97,6 @@ jobs:
           npm i --no-save --ignore-scripts "@umbraco-cms/backoffice@^18.3.0"
           npx tsc --noEmit
 
-      # Exact version: the 19 release candidate has no npm dist-tag (latest is still 17.x). Move to 19.0.0 at stable.
       - name: Type-check against @umbraco-cms/backoffice 19
         run: |
           tmp="$(mktemp -d)"
@@ -107,7 +104,7 @@ jobs:
           cd "$tmp"
           rm -rf node_modules
           npm ci --ignore-scripts
-          npm i --no-save --ignore-scripts --save-exact "@umbraco-cms/backoffice@19.0.0-rc1"
+          npm i --no-save --ignore-scripts --save-exact "@umbraco-cms/backoffice@19.0.0"
           npx tsc --noEmit
 
       - name: Restore (locked)

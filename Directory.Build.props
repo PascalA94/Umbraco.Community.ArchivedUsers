@@ -8,8 +8,7 @@
     Lock files describe the floor: they are generated and committed at the default values of UmbracoTestVersion and
     UmbracoDemoVersion below, and the floor CI leg restores with locked mode. A latest-minor leg overrides these two
     properties and restores unlocked (force-evaluate, RestoreLockedMode=false); its rewritten lock files are never committed.
-    Nothing else overrides these properties. Floors never go below 17.8.2 / 18.3.2 (AU-02, then GHSA-348f-9mg8-rhv4). The 19 floor is 19.0.0-rc1 while 19 is a release
-    candidate, and rises to 19.0.0 once it ships.
+    Nothing else overrides these properties. Floors never go below 17.8.2 / 18.3.2 (AU-02, then GHSA-348f-9mg8-rhv4). The 19 floor is 19.0.0.
     See docs/plan.md, Global Constraints P1.
   -->
   <PropertyGroup>
@@ -19,16 +18,19 @@
     <UmbracoFloor>17.8.2</UmbracoFloor>
     <UmbracoNextMajor>18.0.0</UmbracoNextMajor>
     <DefineConstants>$(DefineConstants);UMBRACO_17</DefineConstants>
+    <PatchedDotnetVersion>10.0.16</PatchedDotnetVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(UmbracoMajor)' == '18'">
     <UmbracoFloor>18.3.2</UmbracoFloor>
     <UmbracoNextMajor>19.0.0</UmbracoNextMajor>
     <DefineConstants>$(DefineConstants);UMBRACO_18</DefineConstants>
+    <PatchedDotnetVersion>10.0.16</PatchedDotnetVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(UmbracoMajor)' == '19'">
-    <UmbracoFloor>19.0.0-rc1</UmbracoFloor>
+    <UmbracoFloor>19.0.0</UmbracoFloor>
     <UmbracoNextMajor>20.0.0</UmbracoNextMajor>
     <DefineConstants>$(DefineConstants);UMBRACO_19</DefineConstants>
+    <PatchedDotnetVersion>11.0.1</PatchedDotnetVersion>
     <LineTfm>net11.0</LineTfm>
     <ExtensionsTestingVersion>11.0.0</ExtensionsTestingVersion>
   </PropertyGroup>
