@@ -82,12 +82,9 @@ jobs:
           path: '**/*.trx'
 
   # Playwright against the demo site, on each line at its floor and at its newest minor (T4 at both, P1).
-  # While 19 is a release candidate its e2e legs are advisory (SQL Server stays required): a 19 failure leaves the run
-  # green, and the last step writes it to the run summary for the release notes. Drop this at 19.0.0 stable.
   e2e:
     name: e2e (${{ matrix.line }} ${{ matrix.leg }})
     runs-on: ubuntu-latest
-    continue-on-error: ${{ matrix.line == '19' }}
     strategy:
       fail-fast: false
       matrix:
@@ -95,8 +92,7 @@ jobs:
         leg: [floor, latest]
     env:
       UmbracoMajor: ${{ matrix.line }}
-      # 19 has only release candidates: '19.*' finds no version, '19.*-*' takes the newest prerelease. '19.*' at stable.
-      UmbracoDemoVersion: ${{ matrix.leg == 'latest' && (matrix.line == '19' && '19.*-*' || format('{0}.*', matrix.line)) || '' }}
+      UmbracoDemoVersion: ${{ matrix.leg == 'latest' && format('{0}.*', matrix.line) || '' }}
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__umbracoDbDSN_ProviderName: Microsoft.Data.SqlClient
       # Umbraco's OpenIddict server refuses plain HTTP (ID2083), so the demo runs on HTTPS with the .NET dev certificate.
@@ -199,8 +195,3 @@ jobs:
             tests/e2e/playwright-report
             tests/e2e/test-results
             demo.log
-
-      - name: Record a 19 e2e failure
-        if: failure() && matrix.line == '19'
-        run: |
-          echo "19 e2e FAILED (${{ matrix.leg }}): see the e2e-19-${{ matrix.leg }} artifact" >> "$GITHUB_STEP_SUMMARY"

@@ -3,7 +3,7 @@
 # the 0.0.0 placeholder (the pack step stamps the real version), so NuGet never ships a stale backoffice manifest.
 # The tag is release/<PackageMinor>.<PackagePatch>[-suffix] and packs every line in eng/lines.txt, for example
 # release/0.0-alpha.1 gives 17.0.0-alpha.1 and 18.0.0-alpha.1 (17 and 18 only).
-# A 19 tag is release/19.<minor>.<patch>[-suffix], for example release/19.0.0-rc.1: it packs line 19 only at the tag's
+# A 19 tag is release/19.<minor>.<patch>[-suffix], for example release/19.0.0: it packs line 19 only at the tag's
 # version, so Directory.Build.props is not compared; the client placeholders are checked the same way.
 # Usage: build/check-release-version.sh release/0.2. Run from the repository root.
 set -euo pipefail

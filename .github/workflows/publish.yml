@@ -23,7 +23,7 @@ jobs:
 
       # Two tag shapes. release/<minor>.<patch>[-suffix] (two numeric parts) packs the legacy lines, 17 and 18, at the
       # version in Directory.Build.props. release/19.<minor>.<patch>[-suffix] (three, starting 19.) packs 19 only, at
-      # the tag's version, for example release/19.0.0-rc.1. The shapes cannot clash, and both match the release/* trigger.
+      # the tag's version, for example release/19.0.0. The shapes cannot clash, and both match the release/* trigger.
       - name: Read the tag
         id: tag
         run: |

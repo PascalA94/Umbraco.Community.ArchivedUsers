@@ -367,15 +367,14 @@ var y = (e) => f({
 			};
 			i = new Request(n, r);
 			for (let e of a.request.fns) e && (i = await e(i, t));
-			let c = t.fetch;
-			s = await c(i);
+			s = await (0, t.fetch)(i);
 			for (let e of a.response.fns) e && (s = await e(s, i, t));
-			let l = {
+			let c = {
 				request: i,
 				response: s
 			};
 			if (s.ok) {
-				let e = (t.parseAs === "auto" ? g(s.headers.get("Content-Type")) : t.parseAs) ?? "json";
+				let e = (t.parseAs === "auto" ? g(s.headers.get("Content-Type")) : t.parseAs) ?? "json", n;
 				if (s.status === 204 || s.headers.get("Content-Length") === "0") {
 					let n;
 					switch (e) {
@@ -394,10 +393,9 @@ var y = (e) => f({
 					}
 					return t.responseStyle === "data" ? n : {
 						data: n,
-						...l
+						...c
 					};
 				}
-				let n;
 				switch (e) {
 					case "arrayBuffer":
 					case "blob":
@@ -412,19 +410,19 @@ var y = (e) => f({
 					}
 					case "stream": return t.responseStyle === "data" ? s.body : {
 						data: s.body,
-						...l
+						...c
 					};
 				}
 				return e === "json" && (t.responseValidator && await t.responseValidator(n), t.responseTransformer && (n = await t.responseTransformer(n))), t.responseStyle === "data" ? n : {
 					data: n,
-					...l
+					...c
 				};
 			}
-			let u = await s.text(), d;
+			let l = await s.text(), u;
 			try {
-				d = JSON.parse(u);
+				u = JSON.parse(l);
 			} catch {}
-			throw d ?? u;
+			throw u ?? l;
 		} catch (t) {
 			let o = t;
 			for (let t of a.error.fns) t && (o = await t(o, s, i, e));
