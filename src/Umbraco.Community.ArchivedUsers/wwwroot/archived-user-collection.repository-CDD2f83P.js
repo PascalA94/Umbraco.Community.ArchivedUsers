@@ -1,4 +1,4 @@
-import { t as e } from "./archived-users.api-B7NN_OKh.js";
+import { t as e } from "./archived-users.api-DElDPivr.js";
 import { n as t } from "./map-item-BAWaCWpf.js";
 import { UmbRepositoryBase as n } from "@umbraco-cms/backoffice/repository";
 // src/archived-view/archived-user-collection.repository.ts

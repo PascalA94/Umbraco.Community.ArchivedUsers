@@ -1,9 +1,9 @@
 import { t as e } from "./map-item-BAWaCWpf.js";
-import { t } from "./decorate-DsqXQ0nF.js";
-import { UMB_COLLECTION_CONTEXT as n } from "@umbraco-cms/backoffice/collection";
-import { UMB_EDIT_USER_WORKSPACE_PATH_PATTERN as r } from "@umbraco-cms/backoffice/user";
-import { LitElement as i, css as a, customElement as o, html as s, nothing as c, property as l, state as u } from "@umbraco-cms/backoffice/external/lit";
-import { UmbLitElement as d } from "@umbraco-cms/backoffice/lit-element";
+import { LitElement as t, css as n, customElement as r, html as i, nothing as a, property as o, state as s } from "@umbraco-cms/backoffice/external/lit";
+import { UmbLitElement as c } from "@umbraco-cms/backoffice/lit-element";
+import { UMB_EDIT_USER_WORKSPACE_PATH_PATTERN as l } from "@umbraco-cms/backoffice/user";
+import { t as u } from "./decorate-DqNTA1Gu.js";
+import { UMB_COLLECTION_CONTEXT as d } from "@umbraco-cms/backoffice/collection";
 // src/archived-view/debounce.ts
 function f(e, t) {
 	let n;
@@ -14,7 +14,7 @@ function f(e, t) {
 	};
 }
 // src/archived-view/archived-user-name-cell.element.ts
-var p = class extends i {
+var p = class extends t {
 	static {
 		this.properties = {
 			name: { type: String },
@@ -29,10 +29,10 @@ var p = class extends i {
 		super(), this.name = "", this.stale = !1, this.staleLabel = "";
 	}
 	render() {
-		return s`<span class="name">${this.name}</span>${this.stale ? s` <uui-tag color="warning" look="secondary">${this.staleLabel}</uui-tag>` : c}`;
+		return i`<span class="name">${this.name}</span>${this.stale ? i` <uui-tag color="warning" look="secondary">${this.staleLabel}</uui-tag>` : a}`;
 	}
 	static {
-		this.styles = a`
+		this.styles = n`
     :host {
       display: inline-flex;
       align-items: center;
@@ -44,11 +44,11 @@ var p = class extends i {
 };
 customElements.get("archived-user-name-cell") || customElements.define("archived-user-name-cell", p);
 // src/archived-view/archived-users-name-column-layout.element.ts
-var m = class extends d {
+var m = class extends c {
 	render() {
-		if (!this.value) return c;
-		let e = r.generateAbsolute({ unique: this.value.unique });
-		return s`<a href=${e}
+		if (!this.value) return a;
+		let e = l.generateAbsolute({ unique: this.value.unique });
+		return i`<a href=${e}
       ><archived-user-name-cell
         .name=${this.value.name}
         .stale=${this.value.stale}
@@ -56,7 +56,7 @@ var m = class extends d {
     ></a>`;
 	}
 	static {
-		this.styles = a`
+		this.styles = n`
     a {
       color: var(--uui-color-interactive, #1b264f);
       text-decoration: none;
@@ -69,16 +69,16 @@ var m = class extends d {
   `;
 	}
 };
-t([l({ attribute: !1 })], m.prototype, "value", void 0), m = t([o("archived-users-name-column-layout")], m);
+u([o({ attribute: !1 })], m.prototype, "value", void 0), m = u([r("archived-users-name-column-layout")], m);
 // src/archived-view/archived-user-table.element.ts
 var h = {
 	name: "Name",
 	archived: "ArchivedUtc"
-}, g = class extends d {
+}, g = class extends c {
 	#e;
 	#t;
 	constructor() {
-		super(), this._items = [], this._selection = [], this._loaded = !1, this.#t = f((e) => this.#o({ filter: e }), 300), this.consumeContext(n, (e) => {
+		super(), this._items = [], this._selection = [], this._loaded = !1, this.#t = f((e) => this.#o({ filter: e }), 300), this.consumeContext(d, (e) => {
 			this.#e = e, this.observe(e?.items, (e) => {
 				this._items = e ?? [], this._loaded = !0;
 			}, "_items"), this.observe(e?.selection.selection, (e) => this._selection = e ?? [], "_selection");
@@ -175,7 +175,7 @@ var h = {
 		e.stopPropagation(), this.#e?.selection.setSelection(e.target.selection);
 	}
 	render() {
-		return s`
+		return i`
       <uui-input
         id="search"
         label=${this.localize.term("archivedUsers_searchLabel")}
@@ -183,7 +183,7 @@ var h = {
         @input=${(e) => this.#t((e.target.value ?? "").trim())}>
         <uui-icon name="icon-search" slot="prepend"></uui-icon>
       </uui-input>
-      ${this._loaded && this._items.length === 0 ? s`<p id="empty">${this.localize.term("archivedUsers_noArchivedUsers")}</p>` : s`<umb-table
+      ${this._loaded && this._items.length === 0 ? i`<p id="empty">${this.localize.term("archivedUsers_noArchivedUsers")}</p>` : i`<umb-table
             .config=${{
 			allowSelection: !0,
 			hideIcon: !1
@@ -197,7 +197,7 @@ var h = {
     `;
 	}
 	static {
-		this.styles = [a`
+		this.styles = [n`
       :host {
         display: block;
       }
@@ -212,5 +212,5 @@ var h = {
     `];
 	}
 };
-t([u()], g.prototype, "_items", void 0), t([u()], g.prototype, "_selection", void 0), t([u()], g.prototype, "_loaded", void 0), g = t([o("archived-users-archived-user-table")], g);
+u([s()], g.prototype, "_items", void 0), u([s()], g.prototype, "_selection", void 0), u([s()], g.prototype, "_loaded", void 0), g = u([r("archived-users-archived-user-table")], g);
 export { g as ArchivedUsersArchivedUserTableElement, g as element };

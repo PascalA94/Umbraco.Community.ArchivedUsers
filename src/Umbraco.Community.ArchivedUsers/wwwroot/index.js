@@ -1,8 +1,8 @@
 import { n as e } from "./archive-confirm.modal-token-vGuUZPCT.js";
-import { UMB_IN_MODAL_CONDITION_ALIAS as t } from "@umbraco-cms/backoffice/modal";
-import { UMB_COLLECTION_ALIAS_CONDITION as n } from "@umbraco-cms/backoffice/collection";
-import { UMB_WORKSPACE_CONDITION_ALIAS as r } from "@umbraco-cms/backoffice/workspace";
-import { UMB_USER_COLLECTION_ALIAS as i, UMB_USER_ENTITY_TYPE as a } from "@umbraco-cms/backoffice/user";
+import { UMB_COLLECTION_ALIAS_CONDITION as t } from "@umbraco-cms/backoffice/collection";
+import { UMB_WORKSPACE_CONDITION_ALIAS as n } from "@umbraco-cms/backoffice/workspace";
+import { UMB_USER_COLLECTION_ALIAS as r, UMB_USER_ENTITY_TYPE as i } from "@umbraco-cms/backoffice/user";
+import { UMB_IN_MODAL_CONDITION_ALIAS as a } from "@umbraco-cms/backoffice/modal";
 // src/archived-view/manifests.ts
 var o = "archived-users-root", s = "ArchivedUsers.Workspace.Root", c = "ArchivedUsers.Collection.ArchivedUser", l = "ArchivedUsers.Repository.ArchivedUserCollection", u = [
 	{
@@ -39,7 +39,7 @@ var o = "archived-users-root", s = "ArchivedUsers.Workspace.Root", c = "Archived
 			collectionAlias: c
 		},
 		conditions: [{
-			alias: r,
+			alias: n,
 			match: s
 		}]
 	},
@@ -54,20 +54,20 @@ var o = "archived-users-root", s = "ArchivedUsers.Workspace.Root", c = "Archived
 		type: "repository",
 		alias: l,
 		name: "Archived Users Collection Repository",
-		api: () => import("./archived-user-collection.repository-fJhRsXGI.js")
+		api: () => import("./archived-user-collection.repository-CDD2f83P.js")
 	},
 	{
 		type: "collectionView",
 		alias: "ArchivedUsers.CollectionView.ArchivedUser.Table",
 		name: "Archived Users Table Collection View",
-		element: () => import("./archived-user-table.element-D2s2crlX.js"),
+		element: () => import("./archived-user-table.element-DEXUd7ZX.js"),
 		meta: {
 			label: "Table",
 			icon: "icon-table",
 			pathName: "table"
 		},
 		conditions: [{
-			alias: n,
+			alias: t,
 			match: c
 		}]
 	}
@@ -77,25 +77,25 @@ var o = "archived-users-root", s = "ArchivedUsers.Workspace.Root", c = "Archived
 		type: "globalContext",
 		alias: "ArchivedUsers.GlobalContext.ArchiveStatus",
 		name: "Archived Users Archive Status Context",
-		api: () => import("./archive-status.context-mVh5CN0l.js")
+		api: () => import("./archive-status.context-BF7fMfdl.js")
 	},
 	{
 		type: "condition",
 		alias: d,
 		name: "Archived Users Can Archive Condition",
-		api: () => import("./can-archive.condition-vir8WGo8.js")
+		api: () => import("./can-archive.condition-DF6Usn_v.js")
 	},
 	{
 		type: "condition",
 		alias: f,
 		name: "Archived Users Is Archived Condition",
-		api: () => import("./is-archived.condition-BXaUUpaX.js")
+		api: () => import("./is-archived.condition-BvKpX7di.js")
 	},
 	{
 		type: "modal",
 		alias: e,
 		name: "Archived Users Archive Confirm Modal",
-		element: () => import("./archive-confirm.element-Cd1904ek.js")
+		element: () => import("./archive-confirm.element-Ce6zRHwg.js")
 	},
 	{
 		type: "entityAction",
@@ -103,8 +103,8 @@ var o = "archived-users-root", s = "ArchivedUsers.Workspace.Root", c = "Archived
 		alias: "ArchivedUsers.EntityAction.User.Archive",
 		name: "Archive User",
 		weight: 450,
-		forEntityTypes: [a],
-		api: () => import("./archive.action-Bb3NVrcl.js"),
+		forEntityTypes: [i],
+		api: () => import("./archive.action-C0aXpw4a.js"),
 		meta: {
 			icon: "icon-box",
 			label: "#archivedUsers_archive"
@@ -117,8 +117,8 @@ var o = "archived-users-root", s = "ArchivedUsers.Workspace.Root", c = "Archived
 		alias: "ArchivedUsers.EntityAction.User.Unarchive",
 		name: "Unarchive User",
 		weight: 449,
-		forEntityTypes: [a],
-		api: () => import("./unarchive.action-CoXSvKR3.js"),
+		forEntityTypes: [i],
+		api: () => import("./unarchive.action-CTtnezYM.js"),
 		meta: {
 			icon: "icon-undo",
 			label: "#archivedUsers_unarchive"
@@ -131,15 +131,15 @@ var o = "archived-users-root", s = "ArchivedUsers.Workspace.Root", c = "Archived
 		alias: "ArchivedUsers.EntityBulkAction.User.Archive",
 		name: "Archive Users",
 		weight: 50,
-		forEntityTypes: [a],
-		api: () => import("./archive.bulk-action-CQ0oFr6a.js"),
+		forEntityTypes: [i],
+		api: () => import("./archive.bulk-action-D689uvp5.js"),
 		meta: {
 			icon: "icon-box",
 			label: "#archivedUsers_archive"
 		},
 		conditions: [{
-			alias: n,
-			match: i
+			alias: t,
+			match: r
 		}]
 	},
 	{
@@ -148,14 +148,14 @@ var o = "archived-users-root", s = "ArchivedUsers.Workspace.Root", c = "Archived
 		alias: "ArchivedUsers.EntityBulkAction.User.Unarchive",
 		name: "Unarchive Users",
 		weight: 50,
-		forEntityTypes: [a],
-		api: () => import("./unarchive.bulk-action-B-1e2QI4.js"),
+		forEntityTypes: [i],
+		api: () => import("./unarchive.bulk-action-tXIJrKNF.js"),
 		meta: {
 			icon: "icon-undo",
 			label: "#archivedUsers_unarchive"
 		},
 		conditions: [{
-			alias: n,
+			alias: t,
 			match: c
 		}]
 	},
@@ -165,13 +165,13 @@ var o = "archived-users-root", s = "ArchivedUsers.Workspace.Root", c = "Archived
 		alias: "ArchivedUsers.CollectionAction.User.ArchiveDisabled",
 		name: "Archive Disabled Users",
 		weight: 50,
-		api: () => import("./archive-disabled.action-CqTZc9br.js"),
+		api: () => import("./archive-disabled.action-CyOPVR8W.js"),
 		meta: { label: "#archivedUsers_archiveDisabled" },
 		conditions: [{
-			alias: n,
-			match: i
-		}, {
 			alias: t,
+			match: r
+		}, {
+			alias: a,
 			match: !1
 		}]
 	},

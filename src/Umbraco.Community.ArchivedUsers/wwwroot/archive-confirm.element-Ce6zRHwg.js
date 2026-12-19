@@ -1,8 +1,8 @@
-import { t as e } from "./decorate-DsqXQ0nF.js";
-import { UmbModalBaseElement as t } from "@umbraco-cms/backoffice/modal";
-import { css as n, customElement as r, html as i, nothing as a, repeat as o, state as s } from "@umbraco-cms/backoffice/external/lit";
+import { css as e, customElement as t, html as n, nothing as r, repeat as i, state as a } from "@umbraco-cms/backoffice/external/lit";
+import { UmbModalBaseElement as o } from "@umbraco-cms/backoffice/modal";
+import { t as s } from "./decorate-DqNTA1Gu.js";
 // src/modal/archive-confirm.element.ts
-var c = 500, l = class extends t {
+var c = 500, l = class extends o {
 	constructor(...e) {
 		super(...e), this._reason = "";
 	}
@@ -29,20 +29,20 @@ var c = 500, l = class extends t {
 		}
 	}
 	render() {
-		if (!this.data) return a;
+		if (!this.data) return r;
 		let e = this.data, t = e.mode === "cleanUp" && e.count === 0;
-		return i`
+		return n`
       <uui-dialog-layout headline=${this.#i()}>
-        ${e.mode === "archive" ? i`<p>${this.localize.term("archivedUsers_archiveIntro")}</p>` : a}
-        ${e.mode === "unarchive" ? i`<p>${this.localize.term("archivedUsers_unarchiveIntro")}</p>` : a}
-        ${e.mode === "cleanUp" ? i`<p id="count">${t ? this.localize.term("archivedUsers_cleanUpNone") : this.localize.term("archivedUsers_cleanUpCount", e.count)}</p>` : a}
-        ${e.sampleNames?.length ? i`<p>${this.localize.term("archivedUsers_cleanUpSample")}</p>
+        ${e.mode === "archive" ? n`<p>${this.localize.term("archivedUsers_archiveIntro")}</p>` : r}
+        ${e.mode === "unarchive" ? n`<p>${this.localize.term("archivedUsers_unarchiveIntro")}</p>` : r}
+        ${e.mode === "cleanUp" ? n`<p id="count">${t ? this.localize.term("archivedUsers_cleanUpNone") : this.localize.term("archivedUsers_cleanUpCount", e.count)}</p>` : r}
+        ${e.sampleNames?.length ? n`<p>${this.localize.term("archivedUsers_cleanUpSample")}</p>
               <ul id="sample">
-                ${o(e.sampleNames, (e) => e, (e) => i`<li>${e}</li>`)}
-              </ul>` : a}
-        ${e.showNeverLoggedInHint ? i`<p id="hint">${this.localize.term("archivedUsers_neverLoggedInHint")}</p>` : a}
-        ${this.#t() && !t ? this.#a(e.requireReason) : a}
-        ${t ? i`<uui-button slot="actions" label=${this.localize.term("archivedUsers_close")} @click=${this._rejectModal}></uui-button>` : i`<uui-button slot="actions" label=${this.localize.term("archivedUsers_cancel")} @click=${this._rejectModal}></uui-button>
+                ${i(e.sampleNames, (e) => e, (e) => n`<li>${e}</li>`)}
+              </ul>` : r}
+        ${e.showNeverLoggedInHint ? n`<p id="hint">${this.localize.term("archivedUsers_neverLoggedInHint")}</p>` : r}
+        ${this.#t() && !t ? this.#a(e.requireReason) : r}
+        ${t ? n`<uui-button slot="actions" label=${this.localize.term("archivedUsers_close")} @click=${this._rejectModal}></uui-button>` : n`<uui-button slot="actions" label=${this.localize.term("archivedUsers_cancel")} @click=${this._rejectModal}></uui-button>
               <uui-button
                 slot="actions"
                 id="confirm"
@@ -55,7 +55,7 @@ var c = 500, l = class extends t {
     `;
 	}
 	#a(e) {
-		return i`
+		return n`
       <uui-form-layout-item>
         <uui-label slot="label" for="reason" ?required=${e}>${this.localize.term("archivedUsers_reason")}</uui-label>
         <span slot="description" id="reason-help">${this.localize.term("archivedUsers_reasonHelp")}</span>
@@ -71,7 +71,7 @@ var c = 500, l = class extends t {
     `;
 	}
 	static {
-		this.styles = [n`
+		this.styles = [e`
       uui-dialog-layout {
         max-width: 36rem;
       }
@@ -88,5 +88,5 @@ var c = 500, l = class extends t {
     `];
 	}
 };
-e([s()], l.prototype, "_reason", void 0), l = e([r("archived-users-archive-confirm-modal")], l);
+s([a()], l.prototype, "_reason", void 0), l = s([t("archived-users-archive-confirm-modal")], l);
 export { l as ArchivedUsersArchiveConfirmModalElement, l as element };

@@ -1,11 +1,11 @@
-import { t as e } from "./archived-users.api-B7NN_OKh.js";
+import { t as e } from "./archived-users.api-DElDPivr.js";
 import { t } from "./archive-status.context-token-BNsNAZBd.js";
 import { UmbContextBase as n } from "@umbraco-cms/backoffice/class-api";
 import { UmbObjectState as r } from "@umbraco-cms/backoffice/observable-api";
 // src/archive-status/cache-on-success.ts
 function i(e) {
 	let t, n;
-	return () => t === void 0 ? (n ??= e().then((e) => (t = e ?? void 0, e)).finally(() => n = void 0), n) : Promise.resolve(t);
+	return () => t === void 0 ? n ??= e().then((e) => (t = e ?? void 0, e)).finally(() => n = void 0) : Promise.resolve(t);
 }
 // src/archive-status/freshness.ts
 var a = 3e4;
